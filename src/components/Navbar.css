@@ -1,0 +1,130 @@
+.navbar {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3.2cqw 4cqw;
+  color: #fff;
+}
+.navbar__logo {
+  display: flex;
+  align-items: center;
+  gap: 0.8cqw;
+  font-family: 'Instrument Serif', serif;
+  font-size: 2.2cqw;
+}
+.navbar__logo svg { width: 2.4cqw; height: auto; }
+.navbar__links {
+  display: flex;
+  gap: 0.2cqw;
+  padding: 0.5cqw;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(10px);
+}
+.navbar__links a {
+  font-size: 1.15cqw;
+  padding: 0.5cqw 1cqw;
+  border-radius: 999px;
+  transition: background 0.2s;
+}
+.navbar__links a:hover { background: rgba(255, 255, 255, 0.25); }
+.navbar__cta {
+  display: flex;
+  align-items: center;
+  gap: 1cqw;
+  padding: 0.5cqw 0.5cqw 0.5cqw 1.4cqw;
+  border-radius: 999px;
+  background: #fff;
+  color: #111;
+  font-size: 1.15cqw;
+  font-weight: 500;
+}
+.navbar__cta-icon {
+  display: grid;
+  place-items: center;
+  width: 3.4cqw; height: 2.4cqw;
+  border-radius: 999px;
+  background: #111;
+  color: #fff;
+}
+.navbar__cta-icon svg { width: 1.4cqw; height: 1.4cqw; }
+
+@media (max-width: 900px) {
+  .navbar { padding: 16px 20px; }
+  .navbar__logo { font-size: 22px; }
+  .navbar__logo svg { width: 20px; }
+  .navbar__links { display: none; }
+  .navbar__cta { font-size: 13px; padding: 5px 5px 5px 14px; gap: 10px; }
+  .navbar__cta-icon { width: 30px; height: 26px; }
+  .navbar__cta-icon svg { width: 14px; height: 14px; }
+}
+
+.navbar__right { display: flex; align-items: center; gap: 10px; }
+.navbar__cta { cursor: pointer; }
+.navbar__burger { display: none; }
+
+@media (max-width: 900px) {
+  .navbar__burger {
+    display: grid; place-content: center; gap: 6px;
+    width: 40px; height: 40px; border-radius: 50%;
+    background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.35);
+    backdrop-filter: blur(10px);
+  }
+  .navbar__burger span { display: block; width: 16px; height: 1.5px; background: #fff; }
+  .navbar__links.is-open {
+    display: flex; flex-direction: column;
+    position: absolute; top: 70px; left: 20px; right: 20px;
+    padding: 10px; border-radius: 18px;
+    background: rgba(60, 32, 18, 0.92);
+  }
+  .navbar__links.is-open a { font-size: 16px; padding: 12px 14px; }
+}
+
+.navbar__bag {
+  position: relative;
+  display: grid; place-items: center;
+  width: 3.6cqw; height: 3.6cqw; min-width: 34px; min-height: 34px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.35);
+  backdrop-filter: blur(10px); color: #fff;
+}
+.navbar__bag:hover { background: rgba(255,255,255,0.35); }
+.navbar__bag svg { width: 50%; height: 50%; }
+@media (max-width: 900px) { .navbar__bag { width: 40px; height: 40px; } }
+
+/* ---------- fixed top navbar ---------- */
+.navbar--fixed {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 80;
+  padding: 18px clamp(20px, 3.5vw, 56px);
+  transition: background 0.3s, padding 0.3s, box-shadow 0.3s;
+}
+.navbar--fixed.is-scrolled {
+  padding-top: 10px; padding-bottom: 10px;
+  background: rgba(42, 22, 13, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+}
+.navbar--fixed .navbar__logo { font-size: 26px; gap: 8px; }
+.navbar--fixed .navbar__logo svg { width: 24px; }
+.navbar--fixed .navbar__links { gap: 2px; padding: 5px; }
+.navbar--fixed .navbar__links a { font-size: 14px; padding: 7px 15px; }
+.navbar--fixed .navbar__cta { font-size: 14px; gap: 12px; padding: 5px 5px 5px 18px; }
+.navbar--fixed .navbar__cta-icon { width: 38px; height: 30px; }
+.navbar--fixed .navbar__cta-icon svg { width: 15px; height: 15px; }
+.navbar--fixed .navbar__bag { width: 40px; height: 40px; }
+@media (max-width: 900px) {
+  .navbar--fixed { padding: 12px 16px; }
+  .navbar--fixed .navbar__logo { font-size: 22px; }
+  .navbar--fixed .navbar__cta { font-size: 13px; padding: 4px 4px 4px 14px; }
+  .navbar--fixed .navbar__links.is-open { top: 64px; left: 16px; right: 16px; }
+}
+@media (max-width: 420px) {
+  .navbar--fixed .navbar__cta { font-size: 0; gap: 0; padding: 4px; }
+}

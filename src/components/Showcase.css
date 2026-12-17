@@ -1,0 +1,123 @@
+.showcase {
+  position: relative;
+  overflow: hidden;
+  padding: 10.3vw 0 6vw;
+  background:
+    radial-gradient(ellipse 45% 35% at 72% 18%, rgba(176, 92, 40, 0.55), transparent 70%),
+    radial-gradient(ellipse 40% 45% at 12% 75%, rgba(150, 78, 36, 0.45), transparent 70%),
+    linear-gradient(180deg, #3e2318 0%, #33190f 50%, #2b150d 100%);
+  isolation: isolate;
+}
+/* film grain */
+.showcase::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.35;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.2 0 0 0 0 0.1 0 0 0 0 0.05 0 0 0 0.6 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.showcase__word {
+  position: absolute;
+  top: -6.5vw;
+  left: -2vw;
+  z-index: -1;
+  font-family: 'Instrument Serif', serif;
+  font-size: 27vw;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  color: #8a4a26;
+  opacity: 0.75;
+  -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,0.55), #000 60%);
+          mask-image: linear-gradient(90deg, rgba(0,0,0,0.55), #000 60%);
+  user-select: none;
+}
+
+.showcase__lamp {
+  position: absolute;
+  left: 5vw;
+  top: 47vw;
+  width: 13vw;
+  z-index: -1;
+  fill: #9a5a36;
+  opacity: 0.7;
+}
+
+/* ---------- side cards ---------- */
+.side {
+  position: absolute;
+  z-index: 1;
+  border-radius: 2.2vw;
+  overflow: hidden;
+  box-shadow: 0 0 0 0.45vw rgba(150, 120, 105, 0.28);
+}
+.side--left {
+  top: 10.4vw;
+  left: -1vw;
+  width: 24.6vw;
+  height: 24.8vw;
+  background: #fff;
+  padding: 1.6vw 0.8vw 0.8vw 1.5vw;
+  color: #1a1410;
+}
+.side__note {
+  margin-left: auto;
+  width: 9vw;
+  font-size: 0.32vw;
+  line-height: 1.4;
+}
+.side__note a { display: block; margin-top: 0.4vw; font-family: 'Instrument Serif', serif; font-size: 0.4vw; }
+.side__grid {
+  margin-top: 1vw;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5vw;
+}
+.mini {
+  background: #f8f7f5;
+  border-radius: 0.6vw;
+  overflow: hidden;
+}
+.mini:first-child { background: linear-gradient(180deg, #a68a72, #6b5242); color: #fff; }
+.mini__img { height: 7.4vw; padding: 0.5vw; }
+.mini__img img { width: 100%; height: 100%; object-fit: cover; border-radius: 0.4vw; display: block; }
+.mini__info { display: flex; justify-content: space-between; padding: 0 0.5vw 0.5vw; font-size: 0.36vw; }
+.mini__info b { display: block; font-weight: 400; }
+.mini__tag { display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; }
+.mini__tag i { font-style: normal; font-size: 0.22vw; text-transform: uppercase; opacity: 0.7; }
+
+.side--right {
+  top: 39.4vw;
+  right: -2vw;
+  width: 24vw;
+  height: 25.6vw;
+}
+.side--right img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.side__shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(40,24,14,0.55), rgba(40,24,14,0.15) 45%, rgba(40,24,14,0.45)); }
+.side__text { position: absolute; left: 2.6vw; top: 3.6vw; color: #fff; font-size: 2.3vw; font-weight: 300; line-height: 1.08; letter-spacing: -0.05em; }
+.side__word { position: absolute; left: 1.8vw; bottom: -1.2vw; color: #fff; font-family: "Pinyon Script", cursive; font-size: 10vw; line-height: 1; white-space: nowrap; }
+
+/* ---------- the website frame ---------- */
+.frame {
+  position: relative;
+  z-index: 2;
+  width: 46.7vw;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 2.4vw;
+  overflow: hidden;
+  box-shadow: 0 0 0 0.45vw rgba(150, 120, 105, 0.3);
+  container-type: inline-size;
+}
+
+/* On phones/tablets show only the website, full width */
+@media (max-width: 900px) {
+  .showcase { padding: 0; background: #fff; }
+  .showcase__word, .showcase__lamp, .side { display: none; }
+  .frame { width: 100%; border-radius: 0; box-shadow: none; }
+}
+.mini { text-align: left; cursor: pointer; width: 100%; transition: transform 0.25s; }
+.mini:hover { transform: translateY(-0.2vw); }

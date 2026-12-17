@@ -1,0 +1,32 @@
+.footer { background: #1e100a; color: #f3e9df; padding: 100px 6.25vw 32px; }
+.footer__help { display: grid; grid-template-columns: 1fr 1.6fr; gap: 6vw; padding-bottom: 90px; border-bottom: 1px solid rgba(255,255,255,0.12); }
+.footer__help h2 { font-weight: 400; font-size: clamp(34px, 4vw, 64px); letter-spacing: -0.03em; }
+.faq__item { border-bottom: 1px solid rgba(255,255,255,0.12); }
+.faq__item button {
+  width: 100%; display: flex; justify-content: space-between; gap: 20px;
+  padding: 22px 0; color: inherit; font-size: clamp(16px, 1.3vw, 20px); text-align: left;
+}
+.faq__item button span { font-size: 22px; line-height: 1; color: #e7a463; }
+.faq__item p { padding: 0 0 22px; max-width: 620px; line-height: 1.6; color: rgba(243,233,223,0.75); }
+
+.footer__main { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.4fr; gap: 40px; padding: 70px 0; }
+.footer__brand h3 { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 40px; }
+.footer__brand p { margin: 12px 0 22px; max-width: 340px; line-height: 1.6; color: rgba(243,233,223,0.7); }
+.footer__cta { padding: 11px 20px; border-radius: 999px; background: #f3e9df; color: #1e100a; font-weight: 500; }
+.footer__cta:hover { background: #e7a463; }
+.footer__col h4 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: #e7a463; font-weight: 500; margin-bottom: 16px; }
+.footer__col a { display: block; padding: 6px 0; color: rgba(243,233,223,0.8); }
+.footer__col a:hover { color: #fff; }
+.footer__news form { display: flex; border: 1px solid rgba(255,255,255,0.25); border-radius: 999px; overflow: hidden; }
+.footer__news input { flex: 1; min-width: 0; font: inherit; padding: 12px 16px; background: transparent; border: 0; color: #fff; }
+.footer__news input:focus { outline: none; }
+.footer__news button { padding: 0 20px; background: #f3e9df; color: #1e100a; font-weight: 500; }
+.footer__bottom { display: flex; justify-content: space-between; gap: 16px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.12); font-size: 13px; color: rgba(243,233,223,0.6); }
+.footer__bottom a:hover { color: #fff; }
+
+@media (max-width: 900px) {
+  .footer { padding: 64px 20px 28px; }
+  .footer__help { grid-template-columns: 1fr; gap: 20px; padding-bottom: 56px; }
+  .footer__main { grid-template-columns: 1fr 1fr; gap: 32px; padding: 48px 0; }
+  .footer__brand, .footer__news { grid-column: 1 / -1; }
+}

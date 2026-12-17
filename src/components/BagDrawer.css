@@ -1,0 +1,70 @@
+.bag { position: fixed; inset: 0; z-index: 120; pointer-events: none; }
+.bag.is-open { pointer-events: auto; }
+.bag__overlay { position: absolute; inset: 0; background: rgba(20, 10, 6, 0.55); opacity: 0; transition: opacity 0.3s; }
+.bag.is-open .bag__overlay { opacity: 1; }
+.bag__panel {
+  position: absolute; top: 0; right: 0; bottom: 0;
+  width: min(440px, 100%);
+  display: flex; flex-direction: column;
+  background: #fff; color: #1a1410;
+  transform: translateX(100%); transition: transform 0.35s ease;
+}
+.bag.is-open .bag__panel { transform: none; }
+.bag__head { display: flex; justify-content: space-between; align-items: center; padding: 22px 24px; border-bottom: 1px solid #eee6de; }
+.bag__head h3 { font-size: 22px; font-weight: 400; letter-spacing: -0.02em; }
+.bag__x { width: 36px; height: 36px; border-radius: 50%; background: #f1eeea; font-size: 22px; }
+.bag__list { list-style: none; flex: 1; overflow: auto; padding: 8px 24px; }
+.bag__item { display: flex; gap: 14px; padding: 16px 0; border-bottom: 1px solid #f1ebe5; }
+.bag__thumb { flex: 0 0 84px; height: 96px; border-radius: 12px; overflow: hidden; background: #f6f3ef; cursor: pointer; }
+.bag__thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bag__info { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.bag__row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.bag__info b { font-weight: 500; font-size: 15px; }
+.bag__info small { color: #8a7d73; font-size: 12px; }
+.qty--sm button { width: 30px; height: 30px; font-size: 16px; }
+.qty--sm span { min-width: 22px; font-size: 14px; }
+.bag__remove { font-size: 12px; color: #8a7d73; text-decoration: underline; }
+.bag__remove:hover { color: #b3261e; }
+.bag__foot { padding: 18px 24px 24px; border-top: 1px solid #eee6de; display: grid; gap: 8px; }
+.bag__sum { display: flex; justify-content: space-between; font-size: 14px; color: #4a403a; }
+.bag__sum--total { font-size: 17px; color: #1a1410; font-weight: 500; padding-top: 6px; }
+.bag__hint { color: #b0682f; font-size: 12px; }
+.bag__go { width: 100%; margin-top: 8px; padding: 14px; }
+.bag__empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; text-align: center; color: #4a403a; }
+.bag__empty h4 { font-size: 22px; font-weight: 400; color: #1a1410; }
+.bag__empty-icon { width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; background: #f6e4d2; color: #b0682f; font-size: 30px; }
+.bag__form { flex: 1; overflow: auto; padding: 20px 24px 24px; display: grid; gap: 14px; align-content: start; }
+.bag__form label { display: grid; gap: 6px; font-size: 13px; color: #4a403a; }
+.bag__form input { font: inherit; font-size: 15px; padding: 12px 14px; border: 1px solid #ddd4cb; border-radius: 12px; }
+.bag__form input:focus { outline: 2px solid #e08a3e; border-color: transparent; }
+.bag__form .error { color: #b3261e; font-size: 12px; }
+.bag__note { font-size: 13px; color: #8a7d73; }
+.bag__back { font-size: 13px; color: #4a403a; }
+
+/* floating bag button */
+.fab {
+  position: fixed; right: 22px; bottom: 22px; z-index: 90;
+  width: 58px; height: 58px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: #1a1410; color: #fff;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  transition: transform 0.2s, background 0.2s;
+}
+.fab:hover { transform: scale(1.06); background: #5a3a22; }
+.fab__count, .navbar__bag b {
+  position: absolute; top: -4px; right: -4px;
+  min-width: 20px; height: 20px; padding: 0 5px;
+  border-radius: 999px; background: #e08a3e; color: #fff;
+  font-size: 11px; font-weight: 600; display: grid; place-items: center;
+}
+.fab.bump { animation: bump 0.4s ease; }
+@keyframes bump { 50% { transform: scale(1.18); } }
+
+/* toast */
+.toast {
+  position: fixed; left: 50%; bottom: 28px; z-index: 130;
+  transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
+  padding: 12px 20px; border-radius: 999px; background: #1a1410; color: #fff; font-size: 14px;
+  transition: opacity 0.25s, transform 0.25s;
+}
+.toast.is-on { opacity: 1; transform: translate(-50%, 0); }

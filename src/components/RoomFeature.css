@@ -1,0 +1,32 @@
+.roomf {
+  position: relative;
+  aspect-ratio: 862 / 520;
+  overflow: hidden;
+  color: #fff;
+  background: #3a2a20;
+}
+.roomf__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+.roomf__shade {
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(45,32,24,0.75) 0%, rgba(45,32,24,0.35) 45%, rgba(45,32,24,0.55) 100%),
+              linear-gradient(0deg, rgba(30,20,14,0.5), transparent 50%);
+}
+.roomf__title {
+  position: absolute; left: 4.3cqw; top: 9cqw;
+  font-weight: 300; font-size: 5.2cqw; line-height: 1.08; letter-spacing: -0.05em;
+  color: rgba(255,255,255,0.8);
+}
+.roomf__side { position: absolute; right: 9cqw; top: 9.5cqw; width: 22cqw; font-size: 1.05cqw; line-height: 1.45; }
+.roomf__btn {
+  color: #fff; cursor: pointer;
+  display: inline-block; margin-top: 2.2cqw; padding: 0.6cqw 1.3cqw;
+  border: 1px solid rgba(255,255,255,0.8); border-radius: 999px; font-size: 1cqw;
+  transition: background 0.2s, color 0.2s;
+}
+.roomf__btn:hover { background: #fff; color: #1a1410; }
+.roomf__word {
+  position: absolute; left: 3.5cqw; bottom: -4cqw;
+  font-family: 'Inter', sans-serif; font-weight: 400; font-size: 23cqw; line-height: 1; letter-spacing: -0.04em;
+  color: rgba(255,255,255,0.88); white-space: nowrap;
+}
+.roomf__r { font-family: 'Pinyon Script', cursive; font-size: 1.15em; margin-right: -0.08em; }

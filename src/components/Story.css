@@ -1,0 +1,15 @@
+.story {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 110px 24px 130px;
+  background: #fff;
+}
+.story p {
+  font-size: clamp(17px, 1.45vw, 22px);
+  line-height: 1.7;
+  color: #1a1410;
+}
+.story p + p { margin-top: 1.6em; }
+@media (max-width: 900px) {
+  .story { padding: 64px 20px 80px; }
+}
