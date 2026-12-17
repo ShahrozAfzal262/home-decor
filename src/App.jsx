@@ -1,11 +1,10 @@
 import { UIProvider } from './context/UIContext'
-import Showcase from './components/Showcase'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
 import Products from './components/Products'
 import Statement from './components/Statement'
-import Showcase2 from './components/Showcase2'
+import RoomFeature from './components/RoomFeature'
 import Story from './components/Story'
 import ArrivalSlider from './components/ArrivalSlider'
 import Footer from './components/Footer'
@@ -18,15 +17,15 @@ function App() {
   return (
     <UIProvider>
       <Navbar fixed />
-      <Showcase>
+      <main className="site" id="top">
         <Hero />
         <About id="model" />
         <Products />
-      </Showcase>
-      <Statement />
-      <Showcase2 />
-      <Story />
-      <ArrivalSlider />
+        <Statement />
+        <RoomFeature />
+        <Story />
+        <ArrivalSlider />
+      </main>
       <Footer />
 
       <ProductModal />

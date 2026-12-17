@@ -31,3 +31,6 @@ section[id], footer [id], div[id] { scroll-margin-top: 80px; }
 button { color: inherit; }
 a, button { -webkit-tap-highlight-color: transparent; }
 :focus-visible { outline: 2px solid #e08a3e; outline-offset: 2px; }
+
+/* the website: sizes inside scale with its width */
+.site { container-type: inline-size; background: #fff; }

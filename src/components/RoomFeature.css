@@ -1,6 +1,6 @@
 .roomf {
   position: relative;
-  aspect-ratio: 862 / 520;
+  height: max(560px, 46cqw);
   overflow: hidden;
   color: #fff;
   background: #3a2a20;
@@ -30,3 +30,11 @@
   color: rgba(255,255,255,0.88); white-space: nowrap;
 }
 .roomf__r { font-family: 'Pinyon Script', cursive; font-size: 1.15em; margin-right: -0.08em; }
+
+@media (max-width: 900px) {
+  .roomf { height: 640px; }
+  .roomf__title { left: 20px; top: 40px; font-size: 40px; }
+  .roomf__side { left: 20px; right: 20px; top: 150px; width: auto; font-size: 15px; }
+  .roomf__btn { margin-top: 16px; padding: 9px 16px; font-size: 13px; }
+  .roomf__word { left: 12px; bottom: -14px; font-size: 32cqw; }
+}
